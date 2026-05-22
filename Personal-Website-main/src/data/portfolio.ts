@@ -116,7 +116,7 @@ export const about = {
       title: "Information Technology Support Specialist",
       company: "Prospect Heights School District 23",
       location: "Prospect Heights, IL",
-      period: "June 2022 – Aug. 2023",
+      period: "June 2023 – Aug. 2024",
       description:
         "Supported daily IT operations while communicating with teachers and staff to diagnose technical issues and explain solutions. Helped troubleshoot basic network issues and software installations.",
     },
@@ -128,7 +128,7 @@ export const about = {
       period: "2024 - 2026",
     },
     {
-      degree: "Bachelor of Computer Science",
+      degree: "Bachelor in Computer Science",
       school: "University of Illinois Chicago (UIC)",
       period: "2026 - Present",
     },
@@ -139,7 +139,7 @@ export const about = {
   languages: [
     { name: "English", level: "Fluent" },
     { name: "Ukrainian", level: "Native" },
-    { name: "Russian", level: "Fluent" },
+    { name: "Russian", level: "Native" },
   ],
   interests: ["AI", "Machine Learning", "Data Engineering", "Software Engineering", "Research"],
 };

@@ -12,10 +12,12 @@ This file controls:
 
 - `personalInfo` for the hero section and contact details
 - `skills` for skill levels
-- `technologies` for the technologies badge list
+- `technologyGroups` for the grouped technologies list shown in the About section
 - `about` for biography, experience, education, languages, and interests
 - `projects` for project cards and project detail pages
 - `socialLinks` for GitHub, LinkedIn, email, and phone buttons
+
+Most editable portfolio copy lives here, but not every public-facing asset is stored in this file.
 
 ## Images
 
@@ -28,6 +30,18 @@ The current hero image is imported in:
 - `Personal-Website-main/src/components/Hero.tsx`
 
 If you replace the image, keep the filename consistent or update the import path.
+
+## Resume PDF
+
+The Resume button does not read from `portfolio.ts`. It opens:
+
+- `Personal-Website-main/public/resume.pdf`
+
+That file is referenced from:
+
+- `Personal-Website-main/src/components/Hero.tsx`
+
+The button uses `BASE_URL` plus `resume.pdf`, so the safest update path is to replace the existing file and keep the name `resume.pdf`. If you rename the file, you also need to update the code reference in `Hero.tsx`.
 
 ## Sections
 

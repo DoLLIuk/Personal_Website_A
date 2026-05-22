@@ -54,20 +54,29 @@ The frontend app lives in `Personal-Website-main/`, while the repository root pr
 
 ## Local Run
 
-From the repository root:
-
-```bash
-npm install
-npm run dev
-```
-
-Or from the app folder directly:
+Install the frontend dependencies from the app folder first:
 
 ```bash
 cd Personal-Website-main
 npm install
+```
+
+After that, you can start the dev server either from the repository root or from the app folder directly.
+
+From the repository root:
+
+```bash
 npm run dev
 ```
+
+From the app folder:
+
+```bash
+cd Personal-Website-main
+npm run dev
+```
+
+The repository root `package.json` only proxies commands into `Personal-Website-main/`; it does not contain the frontend dependencies itself.
 
 Default local URL: [http://localhost:8080](http://localhost:8080)
 
@@ -103,6 +112,10 @@ There you can update:
 - education and experience
 - project cards and project details
 - social links
+
+The resume download is managed separately in:
+
+- `Personal-Website-main/public/resume.pdf`
 
 More detailed editing notes are in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
 
