@@ -29,8 +29,10 @@ type ImageLightboxProps = {
   totalImages?: number;
 };
 
+const magnification = 1.7;
+
 const getLensSize = () =>
-  Math.min(240, Math.max(160, Math.round(window.innerWidth * 0.2)));
+  Math.min(360, Math.max(240, Math.round(window.innerWidth * 0.3)));
 
 const getFocusableElements = (container: HTMLElement) =>
   Array.from(
@@ -58,7 +60,7 @@ const ImageLightbox = ({
   const [hasFinePointer, setHasFinePointer] = useState(false);
   const [isMagnified, setIsMagnified] = useState(false);
   const [lensPosition, setLensPosition] = useState<LensPosition | null>(null);
-  const [lensSize, setLensSize] = useState(160);
+  const [lensSize, setLensSize] = useState(240);
   const hasGalleryNavigation = totalImages > 1 && Boolean(onPrevious && onNext);
 
   useEffect(() => {
@@ -169,7 +171,7 @@ const ImageLightbox = ({
     const frameRect = frame.getBoundingClientRect();
     const x = Math.min(Math.max(clientX - frameRect.left, 0), frameRect.width);
     const y = Math.min(Math.max(clientY - frameRect.top, 0), frameRect.height);
-    const lensRadiusAtSourceScale = lensSize / 4;
+    const lensRadiusAtSourceScale = lensSize / (2 * magnification);
 
     setLensPosition({
       x,
@@ -327,9 +329,9 @@ const ImageLightbox = ({
         }`}
         aria-label={
           hasFinePointer
-            ? isMagnified
-              ? "Disable 2x magnification"
-              : "Enable 2x magnification"
+              ? isMagnified
+              ? "Disable 1.7x magnification"
+              : "Enable 1.7x magnification"
             : alt
         }
         aria-pressed={hasFinePointer ? isMagnified : undefined}
@@ -341,7 +343,7 @@ const ImageLightbox = ({
         />
         {hasFinePointer && !isMagnified && (
           <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/70 px-3 py-1.5 text-xs font-medium text-white shadow-lg">
-            Click image to zoom 2×
+            Click image to zoom 1.7×
           </span>
         )}
         {hasFinePointer && isMagnified && lensPosition && (
@@ -355,8 +357,8 @@ const ImageLightbox = ({
               transform: "translate(-50%, -50%)",
               backgroundImage: `url(${src})`,
               backgroundRepeat: "no-repeat",
-              backgroundSize: `${lensPosition.imageWidth * 2}px ${lensPosition.imageHeight * 2}px`,
-              backgroundPosition: `${lensSize / 2 - lensPosition.sourceX * 2}px ${lensSize / 2 - lensPosition.sourceY * 2}px`,
+              backgroundSize: `${lensPosition.imageWidth * magnification}px ${lensPosition.imageHeight * magnification}px`,
+              backgroundPosition: `${lensSize / 2 - lensPosition.sourceX * magnification}px ${lensSize / 2 - lensPosition.sourceY * magnification}px`,
             }}
           />
         )}
