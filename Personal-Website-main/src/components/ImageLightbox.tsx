@@ -32,7 +32,7 @@ type ImageLightboxProps = {
 const magnification = 1.7;
 
 const getLensSize = () =>
-  Math.min(360, Math.max(240, Math.round(window.innerWidth * 0.3)));
+  Math.min(504, Math.max(336, Math.round(window.innerWidth * 0.42)));
 
 const getFocusableElements = (container: HTMLElement) =>
   Array.from(
@@ -60,7 +60,7 @@ const ImageLightbox = ({
   const [hasFinePointer, setHasFinePointer] = useState(false);
   const [isMagnified, setIsMagnified] = useState(false);
   const [lensPosition, setLensPosition] = useState<LensPosition | null>(null);
-  const [lensSize, setLensSize] = useState(240);
+  const [lensSize, setLensSize] = useState(336);
   const hasGalleryNavigation = totalImages > 1 && Boolean(onPrevious && onNext);
 
   useEffect(() => {
