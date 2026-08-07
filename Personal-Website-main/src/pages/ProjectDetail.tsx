@@ -9,38 +9,26 @@ import {
   ChevronRight,
   ExternalLink,
   Github,
-  X,
+  Maximize2,
 } from "lucide-react";
 import { projects } from "@/data/portfolio";
-import { useEffect, useState } from "react";
+import { TouchEvent as ReactTouchEvent, useEffect, useRef, useState } from "react";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const ProjectDetail = () => {
   const { id } = useParams();
   const project = projects.find((p) => p.id === Number(id));
   const [activeScreenshot, setActiveScreenshot] = useState(0);
-  const [isArchitectureLightboxOpen, setIsArchitectureLightboxOpen] = useState(false);
+  const [lightboxContent, setLightboxContent] = useState<"architecture" | "screenshot" | null>(null);
+  const screenshotSwipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const ignoreNextScreenshotClickRef = useRef(false);
 
   // Ensure we land at the top when opening a project page
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
     setActiveScreenshot(0);
-    setIsArchitectureLightboxOpen(false);
+    setLightboxContent(null);
   }, [id]);
-
-  useEffect(() => {
-    if (!isArchitectureLightboxOpen) {
-      return;
-    }
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsArchitectureLightboxOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [isArchitectureLightboxOpen]);
 
   const screenshots = project?.screenshots ?? [];
   const hiddenFacts = new Set(project?.hiddenFacts ?? []);
@@ -67,6 +55,43 @@ const ProjectDetail = () => {
     setActiveScreenshot((current) =>
       current === screenshots.length - 1 ? 0 : current + 1,
     );
+  };
+
+  const handleScreenshotTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    screenshotSwipeStartRef.current = touch
+      ? { x: touch.clientX, y: touch.clientY }
+      : null;
+  };
+
+  const handleScreenshotTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    const start = screenshotSwipeStartRef.current;
+    const touch = event.changedTouches[0];
+    screenshotSwipeStartRef.current = null;
+
+    if (!start || !touch || screenshots.length < 2) {
+      return;
+    }
+
+    const horizontalDistance = touch.clientX - start.x;
+    const verticalDistance = touch.clientY - start.y;
+    if (
+      Math.abs(horizontalDistance) < 48 ||
+      Math.abs(horizontalDistance) <= Math.abs(verticalDistance)
+    ) {
+      return;
+    }
+
+    ignoreNextScreenshotClickRef.current = true;
+    window.setTimeout(() => {
+      ignoreNextScreenshotClickRef.current = false;
+    }, 250);
+
+    if (horizontalDistance > 0) {
+      showPreviousScreenshot();
+    } else {
+      showNextScreenshot();
+    }
   };
 
   if (!project) {
@@ -241,8 +266,8 @@ const ProjectDetail = () => {
                         <Card className="overflow-hidden border bg-background">
                           <button
                             type="button"
-                            onClick={() => setIsArchitectureLightboxOpen(true)}
-                            className="block w-full cursor-zoom-in"
+                            onClick={() => setLightboxContent("architecture")}
+                            className="group relative block w-full overflow-hidden cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                             aria-label={`Open ${project.title} architecture diagram in full screen`}
                           >
                             <img
@@ -250,8 +275,12 @@ const ProjectDetail = () => {
                               alt={`${project.title} architecture diagram`}
                               loading="lazy"
                               decoding="async"
-                              className="w-full h-auto"
+                              className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.01]"
                             />
+                            <span className="pointer-events-none absolute bottom-3 right-3 flex translate-y-1 items-center gap-1.5 rounded-full bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-lg backdrop-blur-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                              <Maximize2 className="h-3.5 w-3.5" />
+                              View full screen
+                            </span>
                           </button>
                         </Card>
                         {project.architectureHighlights &&
@@ -287,7 +316,11 @@ const ProjectDetail = () => {
                               isMobileScreenshotLayout ? "px-3 py-3" : "px-2 py-2"
                             }`}
                           >
-                            <div className="relative flex items-center justify-center">
+                            <div
+                              className="relative flex items-center justify-center"
+                              onTouchStart={handleScreenshotTouchStart}
+                              onTouchEnd={handleScreenshotTouchEnd}
+                            >
                               <div
                                 className={
                                   isMobileScreenshotLayout
@@ -295,17 +328,34 @@ const ProjectDetail = () => {
                                     : "w-full"
                                 }
                               >
-                                <img
-                                  src={screenshots[activeScreenshot]}
-                                  alt={`${project.title} screenshot ${activeScreenshot + 1}`}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className={`mx-auto rounded-lg ${
-                                    isMobileScreenshotLayout
-                                      ? "h-full w-full object-cover object-top"
-                                      : "h-auto w-full"
-                                  }`}
-                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (ignoreNextScreenshotClickRef.current) {
+                                      ignoreNextScreenshotClickRef.current = false;
+                                      return;
+                                    }
+                                    setLightboxContent("screenshot");
+                                  }}
+                                  className="group relative block h-full w-full overflow-hidden cursor-zoom-in rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                  aria-label={`Open ${project.title} screenshot ${activeScreenshot + 1} in full screen`}
+                                >
+                                  <img
+                                    src={screenshots[activeScreenshot]}
+                                    alt={`${project.title} screenshot ${activeScreenshot + 1}`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className={`mx-auto rounded-lg transition-transform duration-300 group-hover:scale-[1.01] ${
+                                      isMobileScreenshotLayout
+                                        ? "h-full w-full object-cover object-top"
+                                        : "h-auto w-full"
+                                    }`}
+                                  />
+                                  <span className="pointer-events-none absolute bottom-3 right-3 flex translate-y-1 items-center gap-1.5 rounded-full bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-lg backdrop-blur-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                                    <Maximize2 className="h-3.5 w-3.5" />
+                                    View full screen
+                                  </span>
+                                </button>
                               </div>
                             </div>
                             {screenshots.length > 1 && (
@@ -428,34 +478,35 @@ const ProjectDetail = () => {
         </div>
       </motion.div>
 
-      {project.architectureImage && isArchitectureLightboxOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setIsArchitectureLightboxOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${project.title} architecture diagram`}
-        >
-          <button
-            type="button"
-            onClick={() => setIsArchitectureLightboxOpen(false)}
-            className="absolute right-4 top-4 rounded-full bg-background/90 p-2 text-foreground shadow-lg transition hover:bg-background"
-            aria-label="Close full screen diagram"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          <div
-            className="max-h-[90vh] max-w-[90vw]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <img
-              src={project.architectureImage}
-              alt={`${project.title} architecture diagram full screen`}
-              className="max-h-[90vh] max-w-[90vw] rounded-lg object-contain shadow-2xl"
-            />
-          </div>
-        </div>
+      {lightboxContent && (
+        <ImageLightbox
+          isOpen
+          src={
+            lightboxContent === "architecture"
+              ? project.architectureImage ?? project.image
+              : screenshots[activeScreenshot]
+          }
+          alt={
+            lightboxContent === "architecture"
+              ? `${project.title} architecture diagram`
+              : `${project.title} screenshot ${activeScreenshot + 1}`
+          }
+          onClose={() => setLightboxContent(null)}
+          onPrevious={
+            lightboxContent === "screenshot" && screenshots.length > 1
+              ? showPreviousScreenshot
+              : undefined
+          }
+          onNext={
+            lightboxContent === "screenshot" && screenshots.length > 1
+              ? showNextScreenshot
+              : undefined
+          }
+          currentIndex={
+            lightboxContent === "screenshot" ? activeScreenshot : undefined
+          }
+          totalImages={lightboxContent === "screenshot" ? screenshots.length : 1}
+        />
       )}
     </div>
   );
