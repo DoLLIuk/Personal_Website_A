@@ -71,9 +71,10 @@ export interface PortfolioProject {
 
 export const personalInfo = {
   name: "Mykyta Holovko",
-  title: "Software Engineering Student Seeking Internship Opportunities",
+  title:
+    "Computer Science student at UIC building full-stack, mobile, and AI-enabled applications.",
   description:
-    "Software Engineering student building AI, mobile, and full-stack projects with a focus on practical implementation and reliable user experiences.",
+    "I build reliable, user-facing products end to end, from mobile interfaces and APIs to AI integrations, testing, and error-handling workflows.",
   email: "golovkonikita25@gmail.com",
   phone: "+1 224-284-3342",
   location: "Chicago, IL",
@@ -110,7 +111,7 @@ export const technologyGroups = [
 
 export const about = {
   bio:
-    "I am a Software Engineering student who enjoys turning technical ideas into clear, usable products. My work is centered on applied AI, mobile development, and product-oriented engineering, with an emphasis on building systems that are reliable, understandable, and useful in real scenarios.",
+    "I am a Computer Science student at the University of Illinois Chicago focused on turning ambiguous ideas into practical, working software. My projects span full-stack applications, native and cross-platform mobile development, and applied AI, from designing interfaces and APIs to testing critical flows, measuring performance, and handling real-world failure cases. I'm currently seeking internship opportunities in software engineering and applied AI.",
   experience: [
     {
       title: "Information Technology Support Specialist",
