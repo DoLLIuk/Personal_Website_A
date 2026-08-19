@@ -142,7 +142,7 @@ export const about = {
     { name: "Ukrainian", level: "Native" },
     { name: "Russian", level: "Native" },
   ],
-  interests: ["AI", "Machine Learning", "Data Engineering", "Software Engineering", "Research"],
+  interests: ["AI", "Machine Learning", "Data Engineering", "Mobile Development", "Software Engineering", "Research"],
 };
 
 export const projects: PortfolioProject[] = [
