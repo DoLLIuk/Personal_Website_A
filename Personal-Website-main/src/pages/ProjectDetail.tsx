@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Github,
   Maximize2,
+  Play,
 } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { TouchEvent as ReactTouchEvent, useEffect, useRef, useState } from "react";
@@ -204,9 +205,48 @@ const ProjectDetail = () => {
               </Card>
             )}
 
+            {project.walkthrough && (
+              <Card className="mb-8">
+                <CardHeader>
+                  <h2 className="flex items-center gap-2 text-2xl font-semibold">
+                    <Play aria-hidden="true" className="h-5 w-5 text-primary" />
+                    <span>Product Walkthrough</span>
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {project.walkthrough.description}
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  <video
+                    aria-label={`${project.title} product walkthrough`}
+                    className="mx-auto aspect-[4/3] w-full max-w-2xl rounded-lg bg-black"
+                    controls
+                    playsInline
+                    poster={project.walkthrough.poster}
+                    preload="none"
+                  >
+                    <source src={project.walkthrough.src} type="video/mp4" />
+                  </video>
+                  <a
+                    className="mt-3 block text-center text-sm font-medium text-primary underline underline-offset-4"
+                    href={project.walkthrough.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open video in a new tab
+                  </a>
+                </CardContent>
+              </Card>
+            )}
+
             <Card>
               <CardContent className="pt-6">
-                <h2 className="text-2xl font-bold mb-4">About Project</h2>
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2 className="text-2xl font-bold">About Project</h2>
+                  {project.timeline && (
+                    <p className="text-sm text-muted-foreground">{project.timeline}</p>
+                  )}
+                </div>
                 <div className="prose prose-lg dark:prose-invert max-w-none">
                   <p className="text-muted-foreground leading-relaxed mb-4">
                     {project.fullDescription || project.description}

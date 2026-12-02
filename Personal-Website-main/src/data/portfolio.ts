@@ -11,6 +11,7 @@ import notesHubScreenshot1 from "@/assets/screenshot1_NotesHub.webp";
 import notesHubScreenshot2 from "@/assets/screenshot2_NotesHub.webp";
 import notesHubScreenshot3 from "@/assets/screenshot3_NotesHub.webp";
 import notesHubScreenshot4 from "@/assets/screenshot4_NotesHub.webp";
+import nutrientTrackerVideoPoster from "@/assets/ai-nutrient-tracker-demo-poster.jpg";
 import calorieTrackingAppPreview from "@/assets/calorie_tracking_app_preview.jpg";
 import calorieTrackingAppScreenshot1 from "@/assets/calorie_tracking_app_screenshot_1.jpg";
 import calorieTrackingAppScreenshot2 from "@/assets/calorie_tracking_app_screenshot_2.jpg";
@@ -47,6 +48,11 @@ export interface PortfolioProject {
   features?: string[];
   github: string;
   demo: string;
+  walkthrough?: {
+    src: string;
+    poster: string;
+    description: string;
+  };
   category?: string;
   role?: string;
   team?: string;
@@ -72,9 +78,9 @@ export interface PortfolioProject {
 export const personalInfo = {
   name: "Mykyta Holovko",
   title:
-    "Computer Science student at UIC building full-stack, mobile, and AI-enabled applications.",
+    "UIC Computer Science Student · Web Development Intern · Backend and Applied AI",
   description:
-    "I build reliable, user-facing products end to end, from mobile interfaces and APIs to AI integrations, testing, and error-handling workflows.",
+    "I build and test mobile apps, REST APIs, and LLM-powered features. I’m looking for a Summer 2027 software engineering internship.",
   email: "golovkonikita25@gmail.com",
   phone: "+1 224-284-3342",
   location: "Chicago, IL",
@@ -92,46 +98,64 @@ export const skills = [
 
 export const technologyGroups = [
   {
-    title: "Languages",
-    items: ["Python", "C++", "SQL", "Dart", "Kotlin", "Swift"],
+    title: "Programming",
+    items: ["Python", "C++", "JavaScript", "TypeScript", "SQL", "Dart", "Kotlin"],
   },
   {
-    title: "AI and Data",
-    items: ["TensorFlow", "NumPy"],
+    title: "APIs & Testing",
+    items: ["FastAPI", "REST APIs", "API Contracts", "Response Validation", "Automated Testing"],
   },
   {
-    title: "Application Development",
-    items: ["Flutter", "FastAPI", "SwiftUI", "Android SDK"],
+    title: "Frameworks & Libraries",
+    items: ["React", "Flutter", "TensorFlow Lite", "Pandas", "NumPy"],
   },
   {
-    title: "Tools and Platforms",
-    items: ["Git", "Docker", "REST APIs", "Xcode"],
+    title: "Data & Dev Tools",
+    items: ["PostgreSQL", "MySQL", "SQLite", "Git", "CI/CD (GitHub Actions)", "Docker", "Google Cloud Run", "HTML"],
   },
 ];
 
 export const about = {
   bio:
-    "I am a Computer Science student at the University of Illinois Chicago focused on turning ambiguous ideas into practical, working software. My projects span full-stack applications, native and cross-platform mobile development, and applied AI, from designing interfaces and APIs to testing critical flows, measuring performance, and handling real-world failure cases. I'm currently seeking internship opportunities in software engineering and applied AI.",
+    "I’m a computer science student at the University of Illinois Chicago and a web development intern at Pace Mayo. I’ve built and tested mobile apps, REST APIs, and LLM-powered applications, from a nutrition tracker with a FastAPI backend to a desktop voice assistant. I’m looking for a Summer 2027 software engineering internship focused on backend development and applied AI.",
   experience: [
     {
-      title: "Information Technology Support Specialist",
+      title: "Web Development Intern",
+      company: "Pace Mayo",
+      location: "Remote",
+      period: "Nov 2026 – Present",
+      description:
+        "Scoped a partner API and webhook integration to sync meeting transcripts, summaries, and action items into the dashboard. I ship dashboard and website updates based on beta tester feedback.",
+    },
+    {
+      title: "AI Trainer",
+      company: "AfterQuery",
+      location: "Remote",
+      period: "Oct 2026 – Nov 2026",
+      description:
+        "Designed and submitted 61 image-based tasks to evaluate visual reasoning in multimodal models. Verified reference answers, documented measurement tolerances, compared responses with and without image analysis tools, and used tool-call logs and reviewer feedback to refine the evaluations.",
+    },
+    {
+      title: "Seasonal Summer Worker",
       company: "Prospect Heights School District 23",
       location: "Prospect Heights, IL",
-      period: "June 2023 – Aug. 2024",
+      period: "Jun 2023 – Aug 2024",
       description:
-        "Supported daily IT operations while communicating with teachers and staff to diagnose technical issues and explain solutions. Helped troubleshoot basic network issues and software installations.",
+        "Set up and tested classroom computers, printers, and peripherals during summer technology refreshes.",
     },
   ],
   education: [
     {
-      degree: "Associate in Engineering Science",
-      school: "Harper College",
-      period: "2024 - 2026",
+      degree: "B.S. in Computer Science",
+      school: "University of Illinois Chicago",
+      period: "Expected May 2028",
+      details: "GPA 3.44",
     },
     {
-      degree: "Bachelor in Computer Science",
-      school: "University of Illinois Chicago (UIC)",
-      period: "2026 - Present",
+      degree: "A.S. in Engineering Science",
+      school: "Harper College",
+      period: "May 2026",
+      details: "GPA 3.44 · STEM Scholar",
     },
   ],
   affiliations: [
@@ -148,11 +172,11 @@ export const about = {
 export const projects: PortfolioProject[] = [
   {
     id: 2,
-    title: "AI Calorie Tracker",
+    title: "AI Nutrient Tracker",
     description:
-      "Full-stack nutrition app with AI photo analysis, 5.83s average response time, and 80%+ calorie-estimation accuracy on simple meals. Designed as a complete Flutter plus backend product with personalized goals, flexible meal logging, and reliable user correction flows.",
+      "A Flutter nutrition tracker with a FastAPI backend that estimates calories and macros from meal photos, lets users correct portions, and updates their daily totals.",
     fullDescription:
-      "AI Calorie Tracker is a functional MVP designed to make nutrition tracking faster, clearer, and easier to sustain in everyday use. In practical testing, the photo-analysis flow returns calories and macros in about 5.83 seconds on average from image submission to result, and calorie estimation was over 80% accurate on simple low-component meals where visual interpretation is more stable. I built it as a complete product, combining a Flutter mobile app with a custom backend service for photo-based food analysis, so the experience could be designed end to end rather than as a standalone interface. The app starts with a multi-step onboarding flow that calculates personalized calorie and macronutrient targets, then supports practical day-to-day meal logging through camera upload, gallery upload, manual entry, portion confirmation, and edit/delete flows. To make the product feel reliable in real use, I added local persistence, session-based meal history, and nutrition recalculation logic that keeps totals consistent over time. I also built the backend API for photo-based food analysis, including secure request handling, portion confirmation, and consistent structured responses that made the mobile app easier to integrate and extend.",
+      "I built the Flutter app and deployed its FastAPI backend to Google Cloud Run. The app creates a personalized plan during onboarding and supports photo-based and manual meal logging, portion confirmation, and edits. I added typed REST contracts, response validation, provider timeouts and retries, and logging. Unit and widget tests cover API parsing and meal logging.",
     image: calorieTrackingAppPreview,
     screenshots: [
       calorieTrackingAppScreenshot1,
@@ -166,15 +190,10 @@ export const projects: PortfolioProject[] = [
       {
         label: "Photo Analysis Latency",
         value: "5.83s",
-        note: "Average time from image submission to calories and macros returned",
-      },
-      {
-        label: "Calorie Accuracy",
-        value: "80%+",
-        note: "Observed on simple low-component meals during practical testing",
+        note: "Average across 100 test requests",
       },
     ],
-    previewMetrics: ["5.83s avg response", "80%+ calorie accuracy"],
+    previewMetrics: ["5.83s avg photo analysis"],
     technologies: [
       "Flutter",
       "Dart",
@@ -226,9 +245,10 @@ export const projects: PortfolioProject[] = [
         title: "Backend and API",
         items: [
           "Python backend service for photo-food analysis",
-          "Structured JSON response design",
+          "Typed REST contracts and response validation",
           "API-key protected endpoints",
           "Portion confirmation and unified error handling",
+          "Google Cloud Run deployment",
         ],
       },
       {
@@ -254,9 +274,15 @@ export const projects: PortfolioProject[] = [
     role: "Independent developer responsible for product workflow design, Flutter implementation, backend API design, integration, persistence, and testing.",
     team: "Independent project",
     status: "Functional MVP",
-    hiddenFacts: ["Team", "Status"],
-    github: "https://github.com/DoLLIuk/Lumina-Health",
-    demo: "",
+    timeline: "Dec 2025 – Present",
+    hiddenFacts: ["Team", "Timeline", "Status"],
+    github: "https://github.com/DoLLIuk/AI_Nutrient_Tracker",
+    demo: "https://dolliuk.github.io/AI_Nutrient_Tracker/",
+    walkthrough: {
+      src: `${import.meta.env.BASE_URL}videos/ai-nutrient-tracker-demo.mp4`,
+      poster: nutrientTrackerVideoPoster,
+      description: "Set up a plan, log a meal from a photo, and update its portion and macros.",
+    },
     previewMode: "cover-top",
     previewScale: 1.22,
     screenshotLayout: "mobile",
@@ -268,7 +294,7 @@ export const projects: PortfolioProject[] = [
     description:
       "Desktop voice assistant with 5.35s end-to-end latency, web-aware routing, and resilient fallback behavior. Built as a practical voice product with a lean pipeline, smaller default models, and strong responsiveness on short everyday turns.",
     fullDescription:
-      "AI Voice Assistant is a desktop application optimized first for perceived responsiveness and smooth turn-taking. In a representative local debug run for a short everyday user query without a reasoning-heavy path, I measured an average end-to-end turn latency of 5.35 seconds from hotkey release to TTS-ready audio, with 1.19 seconds for transcription, 1.55 seconds for main-model generation, and 1.41 seconds for speech synthesis in the illustrative sample below. I achieved that by optimizing the pipeline around smaller, faster default models, a rules-first router that can skip unnecessary routing calls, and a desktop flow designed to keep short voice turns reliable. The application turns voice input into a spoken response through a structured pipeline: audio capture, speech detection, transcription, LLM reasoning, optional web routing, speech synthesis, and local playback. I built it as a practical AI product rather than a simple model demo, with a strong focus on responsiveness, fallback behavior, and user-facing clarity. The project demonstrates applied AI engineering across desktop UI, API integration, prompt design, modular Python architecture, and runtime reliability.",
+      "I built a Python desktop voice assistant with Azure OpenAI transcription, Google speech-to-text fallback, rules-first routing, LLM responses, and text-to-speech. Audio capture, API requests, and speech playback run off the UI thread to keep the interface responsive. The assistant averaged 5.35 seconds across 100 end-to-end test requests.",
     image: voiceAssistantPreviewTrial,
     themedImage: {
       light: voiceAssistantPreviewTrialWhite,
@@ -277,29 +303,9 @@ export const projects: PortfolioProject[] = [
     screenshots: [voiceAssistantScreenshot],
     metrics: [
       {
-        label: "Total Turn Latency",
+        label: "End-to-End Latency",
         value: "5.35s",
-        note: "Average for a short user request without a reasoning-heavy path",
-      },
-      {
-        label: "STT Latency",
-        value: "1.19s",
-        note: "Short spoken query to text",
-      },
-      {
-        label: "LLM Time",
-        value: "2.75s",
-        note: "Main assistant reply generation",
-      },
-      {
-        label: "TTS Time",
-        value: "1.41s",
-        note: "Speech synthesis before playback",
-      },
-      {
-        label: "Routing Overhead",
-        value: "0ms",
-        note: "Can rise to about 1300ms when internet-backed routing is needed",
+        note: "Average across 100 end-to-end test requests",
       },
     ],
     previewMetrics: ["5.35s latency", "Web-aware routing"],
@@ -370,7 +376,7 @@ export const projects: PortfolioProject[] = [
     category: "Desktop AI Application",
     role: "Sole developer responsible for product design, Python architecture, AI integration, desktop UI, and reliability improvements.",
     team: "Independent project",
-    timeline: "2026",
+    timeline: "Apr 2026 – Jul 2026",
     status: "Stable MVP for manual testing",
     hiddenFacts: ["Team", "Timeline", "Status"],
     hiddenSections: ["highlights", "outcomes"],
@@ -385,9 +391,9 @@ export const projects: PortfolioProject[] = [
     id: 3,
     title: "NotesHub",
     description:
-      "On-device Android note classifier trained on 2,500+ samples, achieving 80% validation accuracy with offline inference. Optimized for privacy and speed through TensorFlow Lite deployment and a reproducible preprocessing pipeline across training and runtime.",
+      "An offline Android app that classifies notes into five categories with a TensorFlow Lite model trained on 2,500 augmented, labeled examples.",
     fullDescription:
-      "NotesHub is a full-cycle mobile project: a custom NLP model was trained in Python on a 2,500+ sample dataset, optimized with TensorFlow Lite, and integrated into a native Android app for low-latency offline categorization. The engineering effort included building a reproducible preprocessing pipeline to ensure identical tokenization across training and runtime, and extensive debugging using token-level validation and model checksum comparisons. Extensive evaluation and edge-case testing ensured robust classification across noisy user inputs and diverse note formats. Production optimizations reduced model size and inference latency, enabling a responsive user experience while keeping all data private on-device.",
+      "I built NotesHub in Kotlin and trained its note classifier in Python. I built a reproducible preprocessing pipeline and used token checks and model checksums to debug inference across the training and Android environments. Classification runs on the device.",
     image: notesHubPreview,
     themedImage: {
       light: notesHubPreview,
@@ -408,15 +414,17 @@ export const projects: PortfolioProject[] = [
       "Pandas",
       "Android SDK",
     ],
-    previewMetrics: ["2,500+ samples", "80% val accuracy"],
+    previewMetrics: ["2,500 training examples", "5 note categories"],
     features: [
-      "Custom NLP Pipeline: Developed and trained a text classification model on a dataset of 2,500+ samples, achieving 80% validation accuracy using TensorFlow.",
+      "Custom NLP Pipeline: Trained a TensorFlow text classifier on 2,500 augmented, labeled examples.",
       "Mobile Optimization & Deployment: Converted and optimized the model with TensorFlow Lite to enable fast, private, and offline categorization directly on the device.",
       "Engineering Consistency: Designed a specialized preprocessing pipeline to ensure identical tokenization and inference results between the Python training environment and the Android (Kotlin) runtime.",
       "Technical Debugging: Solved complex cross-platform issues through token-level validation and model checksum comparisons, ensuring high reliability of the on-device model.",
     ],
     category: "Mobile ML Application",
     role: "Independent developer responsible for dataset preparation, NLP model training, TensorFlow Lite optimization, Android integration, and inference debugging.",
+    timeline: "Nov 2024 – Jan 2025",
+    hiddenFacts: ["Timeline"],
     github: "https://github.com/DoLLIuk/Note_Classification",
     demo: "",
     previewMode: "contain",

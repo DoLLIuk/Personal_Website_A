@@ -49,7 +49,7 @@ const About = () => {
           </motion.p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <motion.div variants={itemVariants} className="h-full">
+            <motion.div variants={itemVariants} className="h-full md:col-start-1 md:row-span-3 md:row-start-1">
               <Card className="h-full">
                 <CardContent className="flex h-full flex-col p-6">
                   <div className="flex items-center gap-2 mb-4">
@@ -57,12 +57,12 @@ const About = () => {
                     <h3 className="text-xl font-semibold">Experience</h3>
                   </div>
                   <div className="space-y-6">
-                    {about.experience.map((exp, index) => (
-                      <div key={index} className="border-l-2 border-primary pl-4">
+                    {about.experience.map((exp) => (
+                      <div key={exp.company} className="border-l-2 border-primary pl-4">
                         <h4 className="font-semibold">{exp.title}</h4>
                         <p className="text-sm text-primary">{exp.company}</p>
-                        <p className="text-sm text-muted-foreground mb-2">{exp.period}</p>
-                        <p className="text-sm">{exp.description}</p>
+                        <p className="text-sm text-muted-foreground mb-2">{exp.period} · {exp.location}</p>
+                        <p className="text-sm leading-relaxed">{exp.description}</p>
                       </div>
                     ))}
                   </div>
@@ -78,11 +78,12 @@ const About = () => {
                     <h3 className="text-xl font-semibold">Education</h3>
                   </div>
                   <div className="space-y-4">
-                    {about.education.map((edu, index) => (
-                      <div key={index} className="border-l-2 border-primary pl-4">
+                    {about.education.map((edu) => (
+                      <div key={edu.school} className="border-l-2 border-primary pl-4">
                         <h4 className="font-semibold">{edu.degree}</h4>
                         <p className="text-sm text-primary">{edu.school}</p>
                         <p className="text-sm text-muted-foreground">{edu.period}</p>
+                        <p className="text-sm text-muted-foreground">{edu.details}</p>
                       </div>
                     ))}
                   </div>
