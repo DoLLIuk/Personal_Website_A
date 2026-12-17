@@ -425,7 +425,7 @@ export const projects: PortfolioProject[] = [
     role: "Independent developer responsible for dataset preparation, NLP model training, TensorFlow Lite optimization, Android integration, and inference debugging.",
     timeline: "Nov 2024 – Jan 2025",
     hiddenFacts: ["Timeline"],
-    github: "https://github.com/DoLLIuk/Note_Classification",
+    github: "https://github.com/DoLLIuk/NotesHub",
     demo: "",
     previewMode: "contain",
     screenshotLayout: "mobile",
