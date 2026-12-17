@@ -279,7 +279,7 @@ export const projects: PortfolioProject[] = [
     github: "https://github.com/DoLLIuk/AI_Nutrient_Tracker",
     demo: "https://dolliuk.github.io/AI_Nutrient_Tracker/",
     walkthrough: {
-      src: `${import.meta.env.BASE_URL}videos/ai-nutrient-tracker-demo.mp4`,
+      src: `${import.meta.env.BASE_URL}videos/ai-nutrient-tracker-music.mp4`,
       poster: nutrientTrackerVideoPoster,
       description: "Set up a plan, log a meal from a photo, and update its portion and macros.",
     },
