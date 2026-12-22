@@ -149,7 +149,7 @@ export const about = {
       degree: "B.S. in Computer Science",
       school: "University of Illinois Chicago",
       period: "Expected May 2028",
-      details: "GPA 3.44",
+      details: "UIC GPA 4.00/4.00",
     },
     {
       degree: "A.S. in Engineering Science",
